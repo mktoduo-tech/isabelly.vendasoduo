@@ -52,13 +52,12 @@ li { margin:4px 0; }
 </header>
 
 <section class="course">
-  <h2>Formação de Líderes</h2>
-  <p>Programa de 3 meses, com aulas de 2 horas por semana, para formar funcionários que vão assumir liderança na ODuo.</p>
+  <h2>Curso de Liderança</h2>
+  <p>Aulas de 2 horas para funcionários que vão assumir liderança na ODuo.</p>
   <div class="progress"><div id="prog"></div></div>
-  <div class="progress-label" id="progLabel">0 de 12 aulas concluídas</div>
+  <div class="progress-label" id="progLabel"></div>
+  <div class="lessons" id="lessons" style="margin-top:20px"></div>
 </section>
-
-<section class="lessons" id="lessons"></section>
 
 </div>
 
@@ -77,15 +76,6 @@ const AULAS = [
     topicos: ['Conteúdo a confirmar'],
     materiais: [] },
   { n: 3, titulo: 'Liderança na prática (parte 2)', data: 'Slides', status: 'ready', semGravacao: true, topicos: ['Feedback', 'Reunião 1:1', 'Metas e números', 'Contratar e integrar', 'Conversas difíceis', 'Alinhamento entre áreas', 'Tempo do líder', 'Motivação e reconhecimento', 'Líder sob pressão'], materiais: [{ nome: 'Slides: Liderança na prática 2 (PDF)', href: 'materiais/aula-03/lideranca-na-pratica-2.pdf' }] },
-  { n: 4, titulo: 'Feedback: como dar e receber', data: 'Em breve', status: '', topicos: ['A ser definido'], materiais: [] },
-  { n: 5, titulo: 'Reconhecimento e motivação', data: 'Em breve', status: '', topicos: ['A ser definido'], materiais: [] },
-  { n: 6, titulo: 'Conversas difíceis', data: 'Em breve', status: '', topicos: ['A ser definido'], materiais: [] },
-  { n: 7, titulo: 'Delegação', data: 'Em breve', status: '', topicos: ['A ser definido'], materiais: [] },
-  { n: 8, titulo: 'Metas e acompanhamento', data: 'Em breve', status: '', topicos: ['A ser definido'], materiais: [] },
-  { n: 9, titulo: 'Organização e priorização', data: 'Em breve', status: '', topicos: ['A ser definido'], materiais: [] },
-  { n: 10, titulo: 'Tomada de decisão', data: 'Em breve', status: '', topicos: ['A ser definido'], materiais: [] },
-  { n: 11, titulo: 'Pressão e mudanças', data: 'Em breve', status: '', topicos: ['A ser definido'], materiais: [] },
-  { n: 12, titulo: 'Cultura e formação de novos líderes', data: 'Em breve', status: '', topicos: ['A ser definido'], materiais: [] },
 ];
 
 const KEY = 'cursos-oduo-concluidas';
