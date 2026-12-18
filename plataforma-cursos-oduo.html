@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plataforma de Cursos · ODuo</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; background:linear-gradient(135deg,#0a1628 0%,#1a2942 50%,#0f1f35 100%); color:#fff; min-height:100vh; }
+.container { max-width:1100px; margin:0 auto; padding:32px 20px 60px; }
+header { display:flex; align-items:center; gap:16px; padding-bottom:24px; margin-bottom:28px; border-bottom:2px solid rgba(59,130,246,.2); }
+header svg { width:50px; height:50px; flex-shrink:0; }
+header h1 { font-size:24px; font-weight:800; letter-spacing:2px; text-transform:uppercase; background:linear-gradient(90deg,#fff 0%,#60a5fa 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+.course { background:rgba(255,255,255,.03); border:1px solid rgba(59,130,246,.2); border-radius:12px; padding:22px; margin-bottom:24px; }
+.course h2 { font-size:20px; margin-bottom:6px; }
+.course p { color:rgba(255,255,255,.75); font-size:14px; }
+.progress { margin-top:14px; height:8px; background:rgba(255,255,255,.1); border-radius:4px; overflow:hidden; }
+.progress div { height:100%; width:0%; background:linear-gradient(90deg,#3b82f6,#60a5fa); }
+.progress-label { font-size:12px; color:rgba(255,255,255,.6); margin-top:6px; }
+.lessons { display:grid; gap:12px; }
+.lesson { background:rgba(255,255,255,.03); border:1px solid rgba(59,130,246,.2); border-radius:10px; overflow:hidden; }
+.lesson-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 18px; cursor:pointer; }
+.lesson-head:hover { background:rgba(59,130,246,.08); }
+.lesson-title { font-weight:700; font-size:15px; }
+.lesson-meta { font-size:12px; color:rgba(255,255,255,.55); margin-top:2px; }
+.badge { font-size:11px; padding:4px 10px; border-radius:999px; white-space:nowrap; background:rgba(255,255,255,.08); color:rgba(255,255,255,.6); }
+.badge.ready { background:rgba(59,130,246,.25); color:#bfdbfe; }
+.badge.done { background:rgba(34,197,94,.2); color:#86efac; }
+.lesson-body { display:none; padding:0 18px 20px; border-top:1px solid rgba(59,130,246,.15); }
+.lesson.open .lesson-body { display:block; }
+.video { margin-top:16px; aspect-ratio:16/9; background:#050b14; border:1px dashed rgba(59,130,246,.35); border-radius:10px; display:flex; align-items:center; justify-content:center; color:rgba(255,255,255,.55); font-size:14px; text-align:center; padding:16px; }
+.video video { width:100%; height:100%; border-radius:10px; }
+h3 { font-size:14px; color:#60a5fa; margin:18px 0 8px; text-transform:uppercase; letter-spacing:1px; }
+ul { margin-left:18px; color:rgba(255,255,255,.85); font-size:14px; }
+li { margin:4px 0; }
+.materials a { display:flex; align-items:center; gap:10px; padding:10px 12px; margin:6px 0; background:rgba(59,130,246,.08); border:1px solid rgba(59,130,246,.2); border-radius:8px; color:#dbeafe; text-decoration:none; font-size:14px; }
+.materials a:hover { background:rgba(59,130,246,.15); }
+.muted { color:rgba(255,255,255,.5); font-size:13px; }
+.done-btn { margin-top:16px; background:#2563eb; color:#fff; border:none; padding:10px 16px; border-radius:8px; font-weight:600; cursor:pointer; font-size:14px; }
+.done-btn.on { background:#16a34a; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="50" cy="50" r="48" fill="none" stroke="white" stroke-width="2"/>
+    <text x="50" y="55" font-size="28" font-weight="700" text-anchor="middle" fill="white" font-family="Arial, sans-serif">ODUO</text>
+  </svg>
+  <h1>Plataforma de Cursos</h1>
+</header>
+
+<section class="course">
+  <h2>Formação de Líderes</h2>
+  <p>Programa de 3 meses, com aulas de 2 horas por semana, para formar funcionários que vão assumir liderança na ODuo.</p>
+  <div class="progress"><div id="prog"></div></div>
+  <div class="progress-label" id="progLabel">0 de 12 aulas concluídas</div>
+</section>
+
+<section class="lessons" id="lessons"></section>
+
+</div>
+
+<script>
+const AULAS = [
+  { n: 1, titulo: 'Abertura e sobre liderança', data: 'Aula inaugural', status: 'ready',
+    drive: '1eCnjRcOsl8N81TgrFYxMQ588xg0OdnIq',
+    topicos: ['Apresentação do programa', 'Dinâmica: o melhor e o pior líder', 'Sobre liderança: cargo, autoridade e influência', 'Pausa', 'Comportamentos de líder', 'Fechamento e lição de casa'],
+    materiais: [
+      { nome: 'Artigo: A importância da liderança como fator motivacional nas organizações (PDF)', href: 'materiais/aula-01/importancia-lideranca-fator-motivacional.pdf' },
+      { nome: 'Harvard Business Review: The Case for Leadership Character', href: 'https://www.harvardbusiness.org/insight/the-case-for-leadership-character/' },
+      { nome: 'LinkedIn: The difference between influence and authority', href: 'https://pt.linkedin.com/pulse/difference-between-influence-authority-victoria-jardine-mba-grdle?tl=pt' },
+    ] },
+  { n: 2, titulo: 'Desafios da liderança', data: 'Gravada em 10/12', status: 'ready',
+    drive: '1pPKS9lxOvlmv907C0ljRFaWjZxy2N0gM',
+    topicos: ['Conteúdo a confirmar'],
+    materiais: [] },
+  { n: 3, titulo: 'Liderança na prática (parte 2)', data: 'Slides', status: 'ready', semGravacao: true, topicos: ['Feedback', 'Reunião 1:1', 'Metas e números', 'Contratar e integrar', 'Conversas difíceis', 'Alinhamento entre áreas', 'Tempo do líder', 'Motivação e reconhecimento', 'Líder sob pressão'], materiais: [{ nome: 'Slides: Liderança na prática 2 (PDF)', href: 'materiais/aula-03/lideranca-na-pratica-2.pdf' }] },
+  { n: 4, titulo: 'Feedback: como dar e receber', data: 'Em breve', status: '', topicos: ['A ser definido'], materiais: [] },
+  { n: 5, titulo: 'Reconhecimento e motivação', data: 'Em breve', status: '', topicos: ['A ser definido'], materiais: [] },
+  { n: 6, titulo: 'Conversas difíceis', data: 'Em breve', status: '', topicos: ['A ser definido'], materiais: [] },
+  { n: 7, titulo: 'Delegação', data: 'Em breve', status: '', topicos: ['A ser definido'], materiais: [] },
+  { n: 8, titulo: 'Metas e acompanhamento', data: 'Em breve', status: '', topicos: ['A ser definido'], materiais: [] },
+  { n: 9, titulo: 'Organização e priorização', data: 'Em breve', status: '', topicos: ['A ser definido'], materiais: [] },
+  { n: 10, titulo: 'Tomada de decisão', data: 'Em breve', status: '', topicos: ['A ser definido'], materiais: [] },
+  { n: 11, titulo: 'Pressão e mudanças', data: 'Em breve', status: '', topicos: ['A ser definido'], materiais: [] },
+  { n: 12, titulo: 'Cultura e formação de novos líderes', data: 'Em breve', status: '', topicos: ['A ser definido'], materiais: [] },
+];
+
+const KEY = 'cursos-oduo-concluidas';
+let feitas = [];
+try { feitas = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { feitas = []; }
+
+function salvar() {
+  try { localStorage.setItem(KEY, JSON.stringify(feitas)); } catch (e) {}
+}
+
+function atualizarProgresso() {
+  const pct = (feitas.length / AULAS.length) * 100;
+  document.getElementById('prog').style.width = pct + '%';
+  document.getElementById('progLabel').textContent = feitas.length + ' de ' + AULAS.length + ' aulas concluídas';
+}
+
+function render() {
+  const el = document.getElementById('lessons');
+  el.innerHTML = '';
+  AULAS.forEach(a => {
+    const concluida = feitas.includes(a.n);
+    const badge = concluida ? '<span class="badge done">Concluída</span>'
+      : (a.status === 'ready' ? '<span class="badge ready">Disponível</span>' : '<span class="badge">' + a.data + '</span>');
+    const materiais = a.materiais.length
+      ? a.materiais.map(m => '<a href="' + m.href + '" target="_blank" rel="noopener">📄 ' + m.nome + '</a>').join('')
+      : '<p class="muted">Material será publicado junto com a aula.</p>';
+    const topicos = '<ul>' + a.topicos.map(t => '<li>' + t + '</li>').join('') + '</ul>';
+    const videoBox = a.drive
+      ? '<div class="video" style="padding:0;overflow:hidden"><iframe src="https://drive.google.com/file/d/' + a.drive + '/preview" allow="autoplay" allowfullscreen style="width:100%;height:100%;border:0;border-radius:10px"></iframe></div>'
+      : (a.video
+        ? '<div class="video"><video controls preload="none" src="' + a.video + '"></video></div>'
+        : (a.semGravacao
+          ? '<div class="video">Esta aula não foi gravada. Use os slides abaixo.</div>'
+          : '<div class="video">Gravação da aula em breve</div>'));
+    el.insertAdjacentHTML('beforeend',
+      '<div class="lesson" data-n="' + a.n + '">' +
+        '<div class="lesson-head" onclick="toggle(' + a.n + ')">' +
+          '<div><div class="lesson-title">Aula ' + a.n + ' · ' + a.titulo + '</div>' +
+          '<div class="lesson-meta">2 horas</div></div>' + badge +
+        '</div>' +
+        '<div class="lesson-body">' +
+          videoBox +
+          '<h3>Conteúdo</h3>' + topicos +
+          '<h3>Material de estudo</h3><div class="materials">' + materiais + '</div>' +
+          '<button class="done-btn' + (concluida ? ' on' : '') + '" onclick="marcar(' + a.n + ', event)">' + (concluida ? '✓ Concluída' : 'Marcar como concluída') + '</button>' +
+        '</div>' +
+      '</div>');
+  });
+  atualizarProgresso();
+}
+
+function toggle(n) {
+  const box = document.querySelector('.lesson[data-n="' + n + '"]');
+  box.classList.toggle('open');
+}
+
+function marcar(n, ev) {
+  ev.stopPropagation();
+  if (feitas.includes(n)) feitas = feitas.filter(x => x !== n);
+  else feitas.push(n);
+  salvar();
+  render();
+  document.querySelector('.lesson[data-n="' + n + '"]').classList.add('open');
+}
+
+render();
+</script>
+</body>
+</html>
